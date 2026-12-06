@@ -64,7 +64,7 @@ UserSchema.methods.generateAccessToken = function(){
     return jwt.sign(
         {
             _id:this._id,
-            _email:this.email,
+            email:this.email,
             username:this.username,
             FullName:this.FullName,
         },
