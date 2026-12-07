@@ -40,7 +40,7 @@ const UserSchema = new Schema({
         type: String,
         required: [true, "password is required"]
     },
-    RefreshToken: {
+    refreshToken: {
         type: String
     }
 },
