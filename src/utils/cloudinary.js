@@ -15,8 +15,9 @@ const uploadOnCloudinary=async (localFilePath)=>{
             resource_type:"auto"
         })
         // file has been uplaoded successfully
-        console.log('file has been uplaoded successfully',response.url)
+        //console.log('file has been uplaoded successfully',response.url)
         return response
+        fs.unlinkSync(localFilePath)
     }catch(error){
         fs.unlinkSync(localFilePath) // remove the locally saved temporary file as the upload operation got failed
         return null
