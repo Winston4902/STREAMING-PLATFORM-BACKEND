@@ -15,7 +15,7 @@ export const verifyJWT = asyncHandler(async (req, _, next) => {
         const decoded = jwt.verify(token, process.env.
             ACCESS_TOKEN_SECRET)
 
-        const user = await User.findById(decodedToken?._id).select("-password -refreshToken")
+        const user = await User.findById(decoded?._id).select("-password -refreshToken")
 
         if (!user) {
             throw new ApiError(401, "invalid access token")
@@ -25,6 +25,6 @@ export const verifyJWT = asyncHandler(async (req, _, next) => {
         next()
 
     } catch (error) {
-        throw new ApiError(401, "error?.message|| Invalid access token")
+        throw new ApiError(401, error?.message|| "Invalid access token")
     }
 })
