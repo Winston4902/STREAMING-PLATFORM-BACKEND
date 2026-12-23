@@ -124,7 +124,7 @@ const loginUser = asyncHandler(async (req, res) => {
         throw new ApiError(401, "invalid user credentials")
     }
 
-    const { accessToken, refreshToken } = await genrateAccessAndRefreshToken(user._id)
+    const { accessToken, refreshToken } = await generateAccessAndRefreshToken(user._id)
 
     const loggedInUser = await User.findById(user._id).
         select("-password -refreshToken")
@@ -227,6 +227,7 @@ const refreshAccessToken = asyncHandler(async (req,res)=>{
 const changeCurrentPassword = asyncHandler(async (req,res)=>{
     const {oldPassword,newPassword}=req.body
 
+    console.log(req.body);
     // how do i get the user? in the auth middleware we have req.user 
     const user = await User.findById(req.user?._id)
 
@@ -254,15 +255,15 @@ const getCurrentUser  = asyncHandler(async (req,res)=>{
 const updateAccountDetails = asyncHandler(async (req,res)=>{
     const {fullName,email} = req.body
 
-    if(!fullname||!email){
+    if(!fullName||  !email){
         throw new ApiError(401,"all fields are required")
     }
 
-    const user = User.findByIdAndUpdate(
+    const user = await User.findByIdAndUpdate(
         req.user?._id,
         {
             $set:{
-                fullName: fullname,
+                fullName: fullName,
                 email: email
             }
         },
